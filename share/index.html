@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up SoundWave Social Post</title>
+<meta name="claude:search" content="A step-by-step setup guide for SoundWave Social Post, a social media planner that runs on your own computer. It has a download button, a checklist that remembers your progress, copy buttons for the addresses to paste, and troubleshooting tips. Dark studio look with a violet accent, like an app install guide or onboarding checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f2ee,#0b0b0e);--panel:light-dark(#fffefc,#141418);--panel2:light-dark(#ece9e3,#1a1a20);
+  --ink:light-dark(#141416,#f3f1ec);--ink2:light-dark(#4a4b52,#b6b5bc);--ink3:light-dark(#7d7e86,#7f7e88);
+  --line:light-dark(rgba(20,20,22,.1),rgba(255,255,255,.08));
+  --acc:light-dark(#5b45e8,#8d7bff);--accsoft:light-dark(rgba(91,69,232,.1),rgba(141,123,255,.14));
+  --ok:light-dark(#1d7f55,#4fd39a);--ig:#e1306c;--tt:#25c4ee;--fb:#1877f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+h1,h2,h3{font-family:Newsreader,"Iowan Old Style",Georgia,serif;font-weight:500;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(36px,5.4vw,54px);line-height:1.04}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.1}
+h3{font-size:22px;line-height:1.2}
+code{font:13.5px ui-monospace,"SF Mono",Menlo,monospace;background:var(--panel2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.main:hover{filter:brightness(1.08)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.small{font-size:14px;color:var(--ink3)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;color:var(--ink2);max-width:52ch;margin:16px 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:var(--ink3)}
+.facts b{color:var(--ink);font-weight:600}
+
+/* app picture */
+.app{border-radius:18px;background:#0f0f13;color:#f3f1ec;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 80px -30px rgba(20,10,60,.55);overflow:hidden;font-size:12px}
+.app .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.07)}
+.app .bar i{width:10px;height:10px;border-radius:50%;background:#3a3a42}
+.app .body{display:grid;grid-template-columns:118px minmax(0,1fr)}
+.app nav{padding:14px 10px;border-right:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:6px}
+.app nav .logo{display:flex;gap:7px;align-items:center;font:500 14px Newsreader,Georgia,serif;margin-bottom:10px}
+.app nav .logo span{width:20px;height:20px;border-radius:6px;background:#8d7bff;display:grid;place-items:center}
+.app nav div.it{padding:5px 8px;border-radius:7px;color:#a9a8b0}
+.app nav div.on{background:#1c1c22;color:#fff}
+.app main{padding:16px;display:flex;flex-direction:column;gap:12px}
+.app .hi{border-radius:12px;background:#17171c;padding:16px;position:relative;overflow:hidden}
+.app .hi b{display:block;font:500 26px/1 Newsreader,Georgia,serif;margin:6px 0}
+.app .hi small{color:#8d7bff;font-size:10px;font-weight:600}
+.app .hi .wv{position:absolute;right:12px;top:12px;bottom:12px;display:flex;gap:3px;align-items:center}
+.app .hi .wv i{width:3px;border-radius:3px;background:#8d7bff;opacity:.55}
+.app .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.app .tiles div{background:#17171c;border-radius:10px;padding:10px}
+.app .tiles b{display:block;font:500 22px/1.1 Newsreader,Georgia,serif}
+.app .tiles span{color:#8a8992;font-size:10px}
+.app .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.app .week div{background:#17171c;border-radius:8px;padding:8px 6px;text-align:center;color:#8a8992;font-size:10px}
+.app .week div b{display:block;color:#fff;font:500 16px Newsreader,Georgia,serif}
+.app .week div.t{outline:1px solid #8d7bff}
+.app .dots{display:flex;gap:3px;justify-content:center;margin-top:4px;height:6px}
+.app .dots i{width:6px;height:6px;border-radius:50%}
+
+/* progress */
+.progress{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.progress .wrap{display:flex;gap:16px;align-items:center;padding:12px max(5vw,16px)}
+.meter{flex:1;height:8px;border-radius:8px;background:var(--panel2);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc);border-radius:8px;transition:width .3s}
+.progress span{font-size:14px;color:var(--ink2);white-space:nowrap}
+
+/* steps */
+.steps{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.step.done{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--accsoft);color:var(--acc);font:500 24px Newsreader,Georgia,serif}
+.step.done .num{background:var(--ok);color:#fff}
+.step .head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.step .time{font-size:14px;color:var(--ink3)}
+.step ol,.step ul{margin:12px 0 0;padding-left:22px;color:var(--ink2)}
+.step li{margin:6px 0}
+.step li::marker{color:var(--acc);font-weight:600}
+.step p{margin:10px 0 0;color:var(--ink2)}
+.check{display:inline-flex;align-items:center;gap:10px;margin-top:16px;min-height:44px;font-weight:600;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--ok);margin:0}
+.copy{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:8px 8px 8px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.copy code{background:none;border:0;padding:0;flex:1;font-size:14px}
+.copy button{min-height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.os{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.os div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.os b{display:block;margin-bottom:4px}
+.os p{margin:0;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--accsoft);color:var(--acc)}
+.note{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--accsoft);color:var(--ink);font-size:15px}
+
+/* faq */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{color:var(--ink2);margin:8px 0 0}
+.privacy{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.privacy ul{padding-left:20px;color:var(--ink2);margin:12px 0 0}
+footer{color:var(--ink3);font-size:14px;text-align:center}
+
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.app .body{grid-template-columns:minmax(0,1fr)}.app nav{display:none}}
+@media(max-width:560px){.os{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:minmax(0,1fr)}.num{width:44px;height:44px;font-size:20px}.app .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Set up SoundWave Social Post</h1>
+      <p class="lead">Plan, schedule and auto-publish to Instagram, TikTok and Facebook from your own computer, and see the times your audience responds best. Follow these steps once and you're running.</p>
+      <div class="actions">
+        <a class="btn main" id="dl" href="https://github.com/jbonilla86/soundwave-social-post/releases/latest/download/SoundWave-Social-Post.zip">Download SoundWave</a>
+        <a class="btn" href="#steps">See the steps</a>
+      </div>
+      <div class="facts"><span><b>Free</b> to use</span><span>About <b>45 minutes</b> start to finish</span><span>Works on <b>Mac</b> and <b>Windows</b></span></div>
+    </div>
+    <div class="app" aria-label="The SoundWave Social Post home screen">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="body">
+        <nav>
+          <div class="logo"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></span>SoundWave</div>
+          <div class="it on">Home</div><div class="it">Planner</div><div class="it">Posts</div><div class="it">Insights</div><div class="it">Accounts</div>
+        </nav>
+        <main>
+          <div class="hi"><small>This week</small><b>Good morning.</b><span style="color:#a9a8b0">4 posts going out this week.</span><div class="wv" id="wv"></div></div>
+          <div class="tiles">
+            <div><span>Scheduled</span><b>4</b></div><div><span>Published</span><b>12</b></div><div><span>Attention</span><b>0</b></div><div><span>Audience</span><b>18.2k</b></div>
+          </div>
+          <div class="week" id="wk"></div>
+        </main>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="progress"><div class="wrap"><div class="meter"><i id="bar"></i></div><span id="count">0 of 7 done</span></div></div>
+
+<section class="band" id="steps">
+  <div class="wrap">
+    <h2>Seven steps to your first scheduled post</h2>
+    <p class="small" style="margin-top:8px">Tick each step as you finish it. This page remembers your progress in this browser.</p>
+    <div class="steps">
+
+      <article class="step" id="s1">
+        <div class="num">1</div>
+        <div>
+          <div class="head"><h3>Install Node.js</h3><span class="time">5 min</span></div>
+          <p>SoundWave runs on Node.js, a free engine that many apps use.</p>
+          <ol>
+            <li>Go to <a href="https://nodejs.org/en/download">nodejs.org</a> and download the <b>LTS</b> installer for your computer.</li>
+            <li>Open the installer and accept the defaults.</li>
+          </ol>
+          <p class="small">Already installed? Version 22.13 or newer works. To check, type <code>node -v</code> in Terminal (Mac) or Command Prompt (Windows).</p>
+          <label class="check"><input type="checkbox" id="c1"> Node.js is installed</label>
+        </div>
+      </article>
+
+      <article class="step" id="s2">
+        <div class="num">2</div>
+        <div>
+          <div class="head"><h3>Download and start SoundWave</h3><span class="time">5 min</span></div>
+          <ol>
+            <li><a href="https://github.com/jbonilla86/soundwave-social-post/releases/latest/download/SoundWave-Social-Post.zip">Download SoundWave</a> and unzip it.</li>
+            <li>Move the <b>SoundWave Social Post</b> folder somewhere permanent, such as Documents.</li>
+            <li>Open it by double-clicking the start file for your computer:</li>
+          </ol>
+          <div class="os">
+            <div><b>Mac: Start SoundWave.command</b><p>The first time, macOS may block it. Right-click the file, choose <b>Open</b>, then <b>Open</b> again. If there's no Open button, go to System Settings → Privacy &amp; Security → <b>Open Anyway</b>.</p></div>
+            <div><b>Windows: Start SoundWave.bat</b><p>If you see "Windows protected your PC", click <b>More info</b> → <b>Run anyway</b>.</p></div>
+          </div>
+          <p>A small window opens and SoundWave appears in your browser at <code>http://localhost:4747</code>.</p>
+          <div class="note">Keep that small window open. Scheduled posts go out only while SoundWave is running and your computer is awake.</div>
+          <label class="check"><input type="checkbox" id="c2"> SoundWave opens in my browser</label>
+        </div>
+      </article>
+
+      <article class="step" id="s3">
+        <div class="num">3</div>
+        <div>
+          <div class="head"><h3>Create your Meta app for Instagram and Facebook</h3><span class="time">15 min</span></div>
+          <p>Meta requires a free developer app behind every login. It's yours alone, and SoundWave talks to Meta directly through it. You'll need an Instagram <b>Professional</b> account (Business or Creator) linked to a Facebook Page.</p>
+          <ol>
+            <li>Go to <a href="https://developers.facebook.com/apps">developers.facebook.com/apps</a>, sign in with your Facebook account and click <b>Create app</b>. Choose the <b>Business</b> type.</li>
+            <li>Add the products <b>Facebook Login</b> (or Facebook Login for Business) and <b>Instagram Graph API</b>.</li>
+            <li>Open <b>Facebook Login → Settings</b> and paste this into <b>Valid OAuth Redirect URIs</b>, then save:
+              <div class="copy"><code>http://localhost:4747/auth/meta/callback</code><button type="button" data-copy="http://localhost:4747/auth/meta/callback">Copy</button></div></li>
+            <li>Open <b>App settings → Basic</b>. Keep this tab open: you'll copy the <b>App ID</b> and <b>App Secret</b> in step 5.</li>
+          </ol>
+          <p class="small">Leave the app in Development mode. As its admin, you can use it with your own Pages and Instagram accounts without Meta's review.</p>
+          <label class="check"><input type="checkbox" id="c3"> My Meta app is ready</label>
+        </div>
+      </article>
+
+      <article class="step" id="s4">
+        <div class="num">4</div>
+        <div>
+          <div class="head"><h3>Create your TikTok app</h3><span class="time">15 min</span> <span class="tag">Skip if you don't post to TikTok</span></div>
+          <ol>
+            <li>Go to <a href="https://developers.tiktok.com/apps">developers.tiktok.com/apps</a> and create an app.</li>
+            <li>Add <b>Login Kit</b>, <b>Content Posting API</b> (turn on <b>Direct Post</b>) and the <b>Display API</b>.</li>
+            <li>Request these scopes:
+              <div class="copy"><code>user.info.basic, user.info.profile, user.info.stats, video.list, video.publish</code><button type="button" data-copy="user.info.basic, user.info.profile, user.info.stats, video.list, video.publish">Copy</button></div></li>
+            <li>Add a <b>redirect URI</b>. TikTok requires an <code>https://</code> address on a website you own, such as <code>https://yourbrand.com/tiktok-callback</code>. The page doesn't need to exist.</li>
+            <li>Under <b>Sandbox → Target users</b>, add your own TikTok account.</li>
+            <li>Keep this tab open: you'll copy the <b>Client key</b> and <b>Client secret</b> in step 5.</li>
+          </ol>
+          <p class="small">Until TikTok approves your app, videos post as "Only me". You can make them public afterwards in the TikTok app.</p>
+          <label class="check"><input type="checkbox" id="c4"> My TikTok app is ready (or I'm skipping TikTok)</label>
+        </div>
+      </article>
+
+      <article class="step" id="s5">
+        <div class="num">5</div>
+        <div>
+          <div class="head"><h3>Paste your keys into SoundWave</h3><span class="time">2 min</span></div>
+          <ol>
+            <li>In SoundWave, go to <b>Accounts</b> and click <b>App keys</b>.</li>
+            <li>Paste the Meta <b>App ID</b> and <b>App secret</b>.</li>
+            <li>For TikTok, paste the <b>Client key</b>, <b>Client secret</b> and the exact <b>Redirect URI</b> from step 4.</li>
+            <li>Click <b>Save</b>. The keys work right away and stay only on your computer.</li>
+          </ol>
+          <label class="check"><input type="checkbox" id="c5"> Keys saved</label>
+        </div>
+      </article>
+
+      <article class="step" id="s6">
+        <div class="num">6</div>
+        <div>
+          <div class="head"><h3>Connect your accounts</h3><span class="time">3 min</span></div>
+          <ol>
+            <li>On the <b>Accounts</b> page, click <b>Connect with Facebook</b>, sign in and choose your Pages. Their linked Instagram accounts come in automatically.</li>
+            <li>Click <b>Connect TikTok</b> and approve. TikTok then sends you to your redirect address: copy the full address from the browser bar, paste it back into SoundWave and click <b>Finish</b>.</li>
+            <li>Go to <b>Insights</b> and click <b>Sync data</b> to see your best posting times.</li>
+          </ol>
+          <label class="check"><input type="checkbox" id="c6"> My accounts are connected</label>
+        </div>
+      </article>
+
+      <article class="step" id="s7">
+        <div class="num">7</div>
+        <div>
+          <div class="head"><h3>Add your posts to your calendar</h3><span class="time">1 min</span> <span class="tag">Optional</span></div>
+          <p>On the <b>Planner</b>, click <b>Add to calendar</b>:</p>
+          <ul>
+            <li><b>Apple Calendar:</b> click Subscribe. When asked for a location, choose <b>On My Mac</b>.</li>
+            <li><b>Outlook desktop app:</b> copy the link and subscribe to it as an internet calendar.</li>
+            <li><b>Google Calendar:</b> download the file and import it under Settings → Import &amp; export. Re-import after big changes, because Google can't reach your computer.</li>
+          </ul>
+          <label class="check"><input type="checkbox" id="c7"> Calendar added, or skipped</label>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>If something goes wrong</h2>
+      <div style="margin-top:16px">
+        <details><summary>The start file says Node.js isn't installed</summary><p>Install the LTS version from nodejs.org (step 1). If you just installed it, close the window and double-click the start file again.</p></details>
+        <details><summary>"Port 4747 is already in use"</summary><p>SoundWave is probably already running, so just open http://localhost:4747 in your browser. Check for another SoundWave window.</p></details>
+        <details><summary>Facebook says the URL is blocked or the redirect doesn't match</summary><p>In your Meta app, check that the Valid OAuth Redirect URI is exactly http://localhost:4747/auth/meta/callback, then try again.</p></details>
+        <details><summary>My Instagram account didn't appear</summary><p>Instagram must be a Professional (Business or Creator) account linked to the Facebook Page you chose. Link it in the Instagram app's settings, then click Reconnect on the Accounts page.</p></details>
+        <details><summary>A post failed</summary><p>Open it from Home → Needs attention to read the platform's error. Fix the issue, then retry it.</p></details>
+        <details><summary>Posts didn't go out overnight</summary><p>SoundWave publishes only while it's running and the computer is awake. Keep the SoundWave window open and stop your computer from sleeping while posts are scheduled.</p></details>
+      </div>
+    </div>
+    <div class="privacy">
+      <h3>Your accounts stay yours</h3>
+      <ul>
+        <li>SoundWave runs only on your computer. No outside service sits between you and Instagram, TikTok or Facebook.</li>
+        <li>Your logins, posts and keys are stored in the SoundWave folder on your computer and nowhere else.</li>
+        <li>The developer apps you create belong to you, and you can remove them at any time.</li>
+        <li>Moving to a new computer? Copy the whole SoundWave folder, including the <code>data</code> folder and the <code>.env</code> file. Treat them like passwords.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">SoundWave Social Post · runs on your own computer</div></footer>
+
+<script>
+{
+  const wv = document.getElementById('wv');
+  wv.innerHTML = Array.from({ length: 26 }, (_, i) => `<i style="height:${Math.round(14 + 70 * Math.abs(Math.sin(i * 0.5) * Math.cos(i * 0.17)))}%"></i>`).join('');
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const posts = [['#e1306c'], [], ['#25c4ee', '#e1306c'], [], ['#1877f2'], ['#25c4ee'], []];
+  document.getElementById('wk').innerHTML = days.map((d, i) =>
+    `<div class="${i === 0 ? 't' : ''}">${d}<b>${14 + i}</b><div class="dots">${posts[i].map((c) => `<i style="background:${c}"></i>`).join('')}</div></div>`).join('');
+
+  const KEY = 'soundwave-setup-v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+  const boxes = [...document.querySelectorAll('.check input')];
+  const paint = () => {
+    const n = boxes.filter((b) => b.checked).length;
+    document.getElementById('bar').style.width = (n / boxes.length * 100) + '%';
+    document.getElementById('count').textContent = n === boxes.length ? 'All done. Enjoy SoundWave!' : `${n} of ${boxes.length} done`;
+    boxes.forEach((b) => b.closest('.step').classList.toggle('done', b.checked));
+  };
+  boxes.forEach((b) => {
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', () => {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
+      paint();
+    });
+  });
+  paint();
+
+  document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied'; }
+    catch { btn.textContent = 'Select and copy'; }
+    setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+  }));
+}
+</script>
+</body>
+</html>

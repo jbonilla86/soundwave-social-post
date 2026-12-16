@@ -1,0 +1,16 @@
+{
+  "name": "soundwave-social-post",
+  "version": "0.1.0",
+  "description": "Local social media planner, auto-publisher and best-time insights for Instagram, TikTok and Facebook.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning launch.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server.js",
+    "package": "node scripts/package.js",
+    "package:ready": "node scripts/package.js --with-node --with-keys"
+  }
+}
